@@ -4,7 +4,7 @@ class GardenError(Exception):
 
 
 class PlantError(GardenError):
-    def __init__(self, message: str = "Unknown Palnt error") -> None:
+    def __init__(self, message: str = "Unknown Plant error") -> None:
         super().__init__(message)
 
 
@@ -18,7 +18,7 @@ def check_plant(water: int) -> None:
         try:
             raise PlantError("The plant is wilting!")
         except (PlantError) as e:
-            print(f"Caught {e.__class__.__name__} {e}")
+            print(f"Caught {e.__class__.__name__}: {e}")
 
 
 def check_water(val: int) -> None:
@@ -26,7 +26,7 @@ def check_water(val: int) -> None:
         try:
             raise WaterError("Not enough water in the tank!")
         except (WaterError) as e:
-            print(f"Caught {e.__class__.__name__} {e}")
+            print(f"Caught {e.__class__.__name__}: {e}")
 
 
 def check_garden(a: int, b: int) -> None:
@@ -37,7 +37,7 @@ def check_garden(a: int, b: int) -> None:
             print(f"Caught GardenError: {e}")
     if (b < 30):
         try:
-            raise WaterError(" Not enough water in the tank!")
+            raise WaterError("Not enough water in the tank!")
         except (GardenError) as e:
             print(f"Caught GardenError: {e}")
 
